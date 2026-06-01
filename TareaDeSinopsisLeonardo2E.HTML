@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinopsis de Películas C.D.</title>
+    <style>
+        /* VARIABLES DE DISEÑO COHESIVO */
+        :root {
+            --color-principal: #09D3E5; /* Azul Cinema */
+            --color-fondo: #0A0A0A;    /* Negro Fondo */
+            --color-tarjeta: #3B3B3B;  /* Gris Oscuro */
+            --color-texto: #9E9E9E;    /* Blanco */
+            --color-mutado: #1BCCD1;   /* Gris Claro */
+        }
+
+        /* CONFIGURACIÓN BÁSICA */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        /* MENÚ DE NAVEGACIÓN (NAVBAR) */
+        header {
+            background-color: rgba(20, 20, 20, 0.95);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #252525;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-principal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            color: var(--color-texto);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-principal);
+        }
+
+        /* SECCIÓN PRINCIPAL (HERO BANNER) */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: linear-gradient(rgba(20,20,20,0.4), var(--color-fondo)), 
+                        url('https://images.unsplash.com/photo-1595769816263-9b910be24d5f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bW92aWUlMjB0aGVhdGVyfGVufDB8fDB8fHww.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--color-mutado);
+            margin-bottom: 25px;
+        }
+
+        .btn-principal {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: #10DBE3;
+        }
+
+        /* SECCIÓN DE CARTELERA (GRID DE PELÍCULAS) */
+        .contenedor-peliculas {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-seccion {
+            font-size: 28px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .titulo-seccion::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            height: 70%;
+            width: 4px;
+            background-color: var(--color-principal);
+        }
+
+        .grid-peliculas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        /* TARJETAS DE PELÍCULAS */
+        .tarjeta-pelicula {
+            background-color: var(--color-tarjeta);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .tarjeta-pelicula:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.2);
+        }
+
+        .imagen-pelicula {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .info-pelicula {
+            padding: 15px;
+        }
+
+        .info-pelicula h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .genero-duracion {
+            font-size: 13px;
+            color: var(--color-mutado);
+            margin-bottom: 15px;
+        }
+
+        .btn-boleto {
+            display: block;
+            text-align: center;
+            background-color: transparent;
+            color: var(--color-texto);
+            border: 2px solid var(--color-principal);
+            padding: 8px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-boleto:hover {
+            background-color: var(--color-principal);
+            color: white;
+        }
+
+        /* PIE DE PÁGINA (FOOTER) */
+        footer {
+            background-color: #0b0b0b;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 1px solid #1f1f1f;
+            color: var(--color-mutado);
+            font-size: 14px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">💻 TAREA DE CULTURA DIGITAL</a>
+            <ul class="nav-menu">
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bienvenido a: "La tarea de la sinopsis de Leonardo de Jesús"</h1>
+            <p>Profe, estuve viendo 2 tutoriales para poder hacer esto, espero que le guste ;).</p>
+        </div>
+    </section>
+
+    <main class="contenedor-peliculas">
+        <h2 class="titulo-seccion">Sinopsis</h2>
+        
+        <div class="grid-peliculas">
+            
+            <div class="tarjeta-pelicula">
+                <img src="C:\Users\Leore\Downloads\ANAIS.jpg" alt="Película 1" class="imagen-pelicula">
+                <div class="info-pelicula">
+                    <h3>Los amores de Anaïs</h3>
+                    <p class="genero-duracion">Anaïs tiene 30 años y es inestable en lo económico y en el amor. Un día conoce a Daniel y este siente un profundo flechazo por ella. Pero Daniel vive con Emilie que rápidamente también se siente cautivada por Anaïs. Esta es la historia de una joven parisina inquieta y un tanto alocada con un profundo deseo de amar.
+</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="C:\Users\Leore\Downloads\mancha negra.jpg" alt="Película 2" class="imagen-pelicula">
+                <div class="info-pelicula">
+                    <h3>La mancha negra</h3>
+                    <p class="genero-duracion">Matilde Cisneros es una anciana que vive junto a sus tres hijas en un pequeño pueblo del interior de Andalucía a principios de los años 70. Tras la muerte de Matilde, sus hijas se disponen a preparar su velatorio, a pesar de que todo el pueblo les da la espalda. La herencia de Matilde, compuesta de propiedades y terrenos, y la llegada de un inesperado hermano mayor, convierte la codicia y el propio interés en el eje de la historia.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="C:\Users\Leore\Downloads\MEDIUM.jpg" alt="Película 3" class="imagen-pelicula">
+                <div class="info-pelicula">
+                    <h3>The Medium</h3>
+                    <p class="genero-duracion">En una aldea rural en la región de Isan, en el noreste de Tailandia, sus habitantes creen que todas las cosas y todos los lugares poseen un espíritu: las casas, los bosques, las montañas, los árboles e incluso los campos de arroz. Un equipo documental se desplaza hasta allí para hacer un seguimiento de la historia de Nim, una chamán que ha creído ver extraños signos en su sobrina Mink que demostrarían que está a punto de ser poseída por la diosa Bayan y heredar su chamanismo como ha sucedido a lo largo de generaciones en su familia. Pero mientras tratan de capturar el misterioso fenómeno, el comportamiento de la joven se vuelve cada vez más extremo y Nim comienza a sospechar que lo que la posee no es la diosa que todos esperaban que fuera.
+</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-pelicula">
+                <img src="C:\Users\Leore\Downloads\AINBO.jpg" alt="Película 4" class="imagen-pelicula">
+                <div class="info-pelicula">
+                    <h3>Ainbo</h3>
+                    <p class="genero-duracion">La pequeña Ainbo vive en lo más profundo de la selva amazónica. Tras perder a su madre y pelearse con los adultos de su aldea, esta joven arquera emprende un viaje para salvar a su pueblo del poder destructor del hombre blanco. En su viaje épico la acompañan sus guías espirituales: Dillo, un armadillo pequeño y divertido, y Vaca, un tapir de gran tamaño. Todos ellos se embarcan en una aventura para salvar su hogar, situado en ese espectacular entorno natural.
+</p>
+                </div>
+            </div>
+
+<div class="tarjeta-pelicula">
+                <img src="C:\Users\Leore\Downloads\CASATE CONMIGO.jpg" alt="Película 5" class="imagen-pelicula">
+                <div class="info-pelicula">
+                    <h3>Cásate Conmigo</h3>
+                    <p class="genero-duracion">La superestrella musical Kat Valdez (Jennifer Lopez) y el profesor de matemáticas Charlie Gilbert (Owen Wilson), dos perfectos desconocidos deciden, primero, casarse y luego, poco a poco, conocerse. En un mundo dominado por los clics, las visitas y el número de seguidores, este insospechado romance entre dos personas radicalmente distintas en busca de emociones reales contrasta el amor sobre la fama, el matrimonio y las redes sociales. La película está dirigida por Kat Coiro (la serie de FX Colgados en Filadelfia y la serie de Netflix Muertos para mí) a partir de un guion de John Rogers (la serie de TNT The Librarians, la biblioteca del misterio), Tami Sagher (la serie de NBC Rockefeller Plaza (30 Rock)) y Harper Dill (la serie de Fox The Mick) basado en la novela gráfica de Bobby Crosby. La película está producida por Elaine Goldsmith-Thomas (Estafadoras de Wall Street, Sucedió en Manhattan), Jennifer Lopez, Benny Medina (Estafadoras de Wall Street, la serie de NBC El príncipe de Bel-Air) y John Rogers. La producción ejecutiva corre a cargo dee Alex Brown, Willie Mercer, Pamela Thur y J.B. Roberts. </p>
+                </div>
+            </div>
+
+<div class="tarjeta-pelicula">
+                <img src="C:\Users\Leore\Downloads\TAILOR.jpg" alt="Película 6" class="imagen-pelicula">
+                <div class="info-pelicula">
+                    <h3>Tailor (El sastre)</h3>
+                    <p class="genero-duracion">Nikos vive en el ático de la sastrería familiar. Cuando el banco amenaza con embargar la sastrería y su padre cae enfermo, Nikos entra en acción: con una maravillosa, aunque extraña sastrería sobre ruedas, consigue reinventarse a sí mismo aportando estilo y confianza a las mujeres de Atenas con preciosos vestidos.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 COBATAB "Educación que genera cambio". Leonardo de Jesús Reyes de los Santos/Mr. Bookman.</p>
+    </footer>
+
+</body>
+</html>
